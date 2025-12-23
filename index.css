@@ -1,0 +1,549 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Satyr', 'Georgia', serif; 
+    user-select: none;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #000;
+    color: #e0d0b8;
+}
+
+/* Кнопки в правом верхнем углу */
+#top-controls {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.top-btn {
+    background: rgba(139, 69, 19, 0.8);
+    color: #f5deb3;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.top-btn:hover {
+    background: rgba(160, 82, 45, 0.9);
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.top-btn:active {
+    transform: translateY(0) scale(1);
+}
+
+/* Центральное меню с кнопкой "Начать игру" */
+#center-menu {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Общие стили для экранов */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.5s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Главный экран */
+#start-screen {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), url('photos/start-creen.jpg');
+    background-size: cover;
+}
+
+#title-container {
+    text-align: center;
+    margin-bottom: 40%;
+    text-shadow: 0 0 10px #8b4513, 0 0 20px #8b4513;
+}
+
+#title-container h1 {
+    font-weight: 700; /* bold */
+    font-size: 4.5rem;
+    color: #d4af37;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+#title-container h2 {
+    font-weight: 400; /* normal */
+    font-style: italic;
+    font-size: 2.8rem;
+    color: #b8860b;
+}
+
+#menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.menu-btn {
+    background: linear-gradient(to bottom, #8b4513, #654321);
+    color: #f5deb3;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    padding: 18px 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 250px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.menu-btn:hover {
+    background: linear-gradient(to bottom, #a0522d, #8b4513);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.menu-btn:active {
+    transform: translateY(0);
+}
+
+/* Настройки и информация */
+.settings-container, .credits-container {
+    background: rgba(20, 10, 5, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid #8b4513;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 0 30px rgba(139, 69, 19, 0.5);
+}
+
+.settings-container h2, .credits-container h2 {
+    color: #d4af37;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 2.2rem;
+}
+
+.setting {
+    margin-bottom: 25px;
+}
+
+.setting label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #f5deb3;
+    font-size: 1.2rem;
+}
+
+.setting input[type="range"] {
+    width: 100%;
+    height: 10px;
+    -webkit-appearance: none;
+    background: #654321;
+    border-radius: 5px;
+    outline: none;
+}
+
+.setting input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #d4af37;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Кнопка продолжить в настройках */
+#resume-game {
+    background: linear-gradient(to bottom, #228B22, #32CD32);
+}
+
+#resume-game:hover {
+    background: linear-gradient(to bottom, #2E8B57, #228B22);
+}
+
+.settings-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.settings-buttons .menu-btn {
+    flex: 1;
+    min-width: auto;
+}
+
+.credits-container p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.credits-container ul {
+    margin: 20px 0;
+    padding-left: 20px;
+}
+
+.credits-container li {
+    margin-bottom: 10px;
+}
+
+/* Игровой экран */
+#game-screen {
+    background-color: #1a0f0a;
+}
+
+#scene-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1s;
+}
+
+#characters-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.character {
+    position: absolute;
+    transition: all 0.5s;
+}
+
+/* Индикаторы */
+#indicators {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+}
+
+.indicator {
+    background: rgba(20, 10, 5, 0.8);
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #8b4513;
+    min-width: 200px;
+}
+
+.indicator-label {
+    color: #d4af37;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bar-container {
+    height: 20px;
+    background: #654321;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, #8b0000, #ff4500);
+    transition: width 0.5s;
+}
+
+#inventory-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.inventory-item {
+    background: rgba(139, 69, 19, 0.7);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #d4af37;
+}
+
+/* Панель диалогов */
+#dialogue-panel {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(20, 10, 5, 0.95), rgba(40, 20, 10, 0.9));
+    border-top: 3px solid #8b4513;
+    padding: 25px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0.7;
+}
+
+#speaker-name {
+    font-weight: 700; /* bold */
+    color: #d4af37;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#dialogue-text {
+    font-weight: 400; /* normal */
+    color: #f5deb3;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 80px;
+}
+
+#choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.choice-btn {
+    background: rgba(139, 69, 19, 0.8);
+    color: #f5deb3;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.choice-btn:hover {
+    background: rgba(160, 82, 45, 0.9);
+    transform: translateX(10px);
+}
+
+.choice-btn:active {
+    transform: translateX(0);
+}
+
+#continue-btn {
+    align-self: flex-end;
+    background: linear-gradient(to bottom, #8b4513, #654321);
+    color: #f5deb3;
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#continue-btn:hover {
+    background: linear-gradient(to bottom, #a0522d, #8b4513);
+}
+
+/* Кнопки управления */
+#control-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.control-btn {
+    background: rgba(20, 10, 5, 0.8);
+    color: #d4af37;
+    border: 1px solid #8b4513;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.control-btn:hover {
+    background: rgba(139, 69, 19, 0.8);
+    transform: scale(1.1);
+}
+
+/* Мини-игры */
+#minigame-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.minigame-object {
+    position: absolute;
+    pointer-events: auto;
+    transition: all 0.3s;
+}
+
+/* Конечный экран */
+#end-screen {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4));
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 1s ease-in-out;
+}
+
+#end-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    z-index: -1;
+}
+
+#end-container {
+    background: rgba(20, 10, 5, 0.95);
+    padding: 50px;
+    border-radius: 15px;
+    border: 3px solid #8b4513;
+    max-width: 800px;
+    opacity: 0.7;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+#end-title {
+    color: #d4af37;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+#end-description {
+    color: #f5deb3;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+#restart-btn{
+    margin-left: 0.2;
+    display: inline;
+}
+
+#end-to-menu-btn{
+    margin-right: 0.2;
+    display: inline;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    #title-container h1 {
+        font-size: 2.5rem;
+    }
+    
+    #title-container h2 {
+        font-size: 1.8rem;
+    }
+    
+    .menu-btn {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        min-width: 200px;
+    }
+    
+    #speaker-name {
+        font-size: 1.4rem;
+    }
+    
+    #dialogue-text {
+        font-size: 1.1rem;
+    }
+    
+    .choice-btn {
+        padding: 12px;
+        font-size: 1.1rem;
+    }
+    
+    #end-title {
+        font-size: 2.2rem;
+    }
+    
+    #end-description {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #title-container {
+        margin-bottom: 50px;
+    }
+    
+    #title-container h1 {
+        font-size: 2rem;
+    }
+    
+    #title-container h2 {
+        font-size: 1.4rem;
+    }
+    
+    #dialogue-panel {
+        padding: 15px;
+        min-height: 200px;
+    }
+    
+    .settings-container, .credits-container {
+        padding: 20px;
+    }
+}

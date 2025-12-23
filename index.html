@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесей: Кости Лабиринта</title>
+    <link rel="icon" href="/photos/start-creen.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="fonts/satyr.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Главный экран -->
+    <div id="start-screen" class="screen">
+        <div id="title-container">
+            <h1>Тесей: кости лабиринта</h1>
+            <h2>Лабиринт Судьбы</h2>
+        </div>
+
+        <div id="top-controls">
+            <button id="music-toggle" class="top-btn" title="Музыка">
+                <i class="fas fa-music"></i>
+            </button>
+            <button id="settings-btn" class="top-btn" title="Настройки">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button id="credits-btn" class="top-btn" title="Об игре">
+                <i class="fas fa-info-circle"></i>
+            </button>
+        </div>
+
+        <div id="center-menu">
+            <button id="start-btn" class="menu-btn" autofocus>
+                <i class="fas fa-play"></i> Начать игру
+            </button>
+        </div>
+    </div>
+
+    <!-- Настройки -->
+    <div id="settings-screen" class="screen hidden">
+        <div class="settings-container">
+            <h2><i class="fas fa-cog"></i> Настройки</h2>
+            <div class="setting">
+                <label for="music-volume">
+                    <i class="fas fa-music"></i> Громкость музыки
+                    <span id="music-value">50%</span>
+                </label>
+                <input type="range" id="music-volume" min="0" max="100" value="50">
+            </div>
+            <div class="setting">
+                <label for="sound-volume">
+                    <i class="fas fa-volume-up"></i> Громкость звуков
+                    <span id="sound-value">70%</span>
+                </label>
+                <input type="range" id="sound-volume" min="0" max="100" value="70">
+            </div>
+            <div class="setting">
+                <label for="text-speed">
+                    <i class="fas fa-font"></i> Скорость текста
+                    <span id="speed-value">Средняя</span>
+                </label>
+                <input type="range" id="text-speed" min="1" max="3" value="2">
+            </div>
+            <div class="settings-buttons" style="display: flex; gap: 15px; margin-top: 30px;">
+                <button id="back-to-menu" class="menu-btn">
+                    <i class="fas fa-arrow-left"></i> Вернуться в меню
+                </button>
+                <button id="resume-game" class="menu-btn" style="flex: 1; background: linear-gradient(to bottom, #228B22, #32CD32);">
+                    <i class="fas fa-play"></i> Продолжить игру
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Об игре -->
+    <div id="credits-screen" class="screen hidden">
+        <div class="credits-container">
+            <h2><i class="fas fa-info-circle"></i> Об игре</h2>
+            <p>Это нелинейная игра по мотивам греческого мифа о Тесее и Минотавре.</p>
+            <p>Ваши решения определяют судьбу Тесея и всех героев этой истории.</p>
+            <p>В игре вас ждут:</p>
+            <ul>
+                <li>Динамические диалоги с выбором ответов</li>
+                <li>Несколько концовок в зависимости от ваших решений</li>
+                <li>Красивая визуализация сцен</li>
+            </ul>
+            <p>Используйте мышь для управления. Делайте выбор осознанно!</p>
+            <button id="back-to-menu-credits" class="menu-btn">
+                <i class="fas fa-arrow-left"></i> Вернуться в меню
+            </button>
+        </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="game-screen" class="screen hidden">
+        <!-- Фон сцены -->
+        <div id="scene-background"></div>
+        
+        <!-- Персонажи -->
+        <div id="characters-container">
+            <!-- Персонажи будут добавляться динамически -->
+        </div>
+        
+        <!-- Индикаторы -->
+        <div id="indicators">
+            <div id="health-bar" class="indicator">
+                <div class="indicator-label"><i class="fas fa-heart"></i> Здоровье</div>
+                <div class="bar-container">
+                    <div id="health-fill" class="bar-fill" style="width: 100%"></div>
+                </div>
+                <span id="health-text">100%</span>
+            </div>
+            <div id="inventory" class="indicator">
+                <div class="indicator-label"><i class="fas fa-backpack"></i> Инвентарь</div>
+                <div id="inventory-items"></div>
+            </div>
+        </div>
+        
+        <!-- Панель диалогов -->
+        <div id="dialogue-panel">
+            <div id="speaker-name">Диалог</div>
+            <div id="dialogue-text">Здесь будет текст диалога...</div>
+            
+            <!-- Варианты выбора -->
+            <div id="choices-container"></div>
+            
+            <!-- Кнопка продолжения -->
+            <button id="continue-btn" class="hidden">
+                <i class="fas fa-arrow-right"></i> Продолжить
+            </button>
+        </div>
+        
+        <!-- Кнопки управления -->
+        <div id="control-buttons">
+            <button id="settings-game-btn" class="control-btn" title="Настройки">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button id="menu-game-btn" class="control-btn" title="В меню">
+                <i class="fas fa-home"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Конечный экран -->
+    <div id="end-screen" class="screen hidden">
+        <div id="end-container">
+            <h2 id="end-title">Конец игры</h2>
+            <div id="end-description"></div>
+            <button id="restart-btn" class="menu-btn">
+                <i class="fas fa-redo"></i> Играть снова
+            </button>
+            <button id="end-to-menu-btn" class="menu-btn">
+                <i class="fas fa-home"></i> В главное меню
+            </button>
+        </div>
+    </div>
+
+    <!-- Аудио элементы -->
+    <audio id="bg-music" loop>
+        <source src="music/main1.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="click-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="sword-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-sword-slash-2764.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="monster-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-monster-demon-roar-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/game-state.js"></script>
+    <script src="js/scenes.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
